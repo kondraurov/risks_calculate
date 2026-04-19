@@ -241,16 +241,19 @@ class ThreatScenarioBuilder:
 def build_all_scenarios(
     company: CompanyData,
     builder: ThreatScenarioBuilder,
-    max_per_ubi: int = 10,
+    max_per_ubi: int | None = None,
 ) -> list[dict[str, Any]]:
-    """Декартово произведение УБИ × нарушители × активы с ограничением per УБИ."""
+    """Декартово произведение УБИ × нарушители × активы.
+    
+    Если max_per_ubi=None, генерируются все возможные сценарии без ограничений.
+    """
     ubis = list(company.threats)
     scenarios: list[dict[str, Any]] = []
     for ubi in ubis:
         count = 0
         for attacker in company.attackers:
             for asset in company.assets:
-                if count >= max_per_ubi:
+                if max_per_ubi is not None and count >= max_per_ubi:
                     logger.warning(
                         "max_scenarios_per_ubi reached for %s (%s)", ubi, max_per_ubi
                     )
@@ -259,6 +262,6 @@ def build_all_scenarios(
                     builder.build_scenario(ubi, attacker, asset, company, count)
                 )
                 count += 1
-            if count >= max_per_ubi:
+            if max_per_ubi is not None and count >= max_per_ubi:
                 break
     return scenarios
