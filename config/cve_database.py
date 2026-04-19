@@ -106,6 +106,7 @@ FSTEC_TO_MITRE_MAPPING: dict[str, list[str]] = {
 # Пример базы данных CVE с привязкой к техникам MITRE
 # В реальном проекте эти данные загружаются из внешних API (NVD, EPSS, CVE.org)
 
+# Расширенная база CVE для всех основных техник MITRE
 TECHNIQUE_CVE_MAPPING: dict[str, list[dict[str, str | float]]] = {
     # T1059 - Command and Scripting Interpreter
     "T1059": [
@@ -448,6 +449,592 @@ TECHNIQUE_CVE_MAPPING: dict[str, list[dict[str, str | float]]] = {
             "epss_score": 0.678,
             "attacker_level": "Н2",
             "technique_name": "Sudo and Sudo Caching",
+        },
+    ],
+    # T1595 - Active Scanning
+    "T1595": [
+        {
+            "cve_id": "CVE-2020-0688",
+            "cvss_score": 9.8,
+            "epss_score": 0.432,
+            "attacker_level": "Н1",
+            "technique_name": "Active Scanning",
+        },
+        {
+            "cve_id": "CVE-2019-0708",
+            "cvss_score": 9.8,
+            "epss_score": 0.689,
+            "attacker_level": "Н1",
+            "technique_name": "Active Scanning",
+        },
+    ],
+    # T1592 - Gather Victim Host Information
+    "T1592": [
+        {
+            "cve_id": "CVE-2020-0796",
+            "cvss_score": 10.0,
+            "epss_score": 0.567,
+            "attacker_level": "Н2",
+            "technique_name": "Gather Victim Host Information",
+        },
+    ],
+    # T1046 - Network Service Discovery
+    "T1046": [
+        {
+            "cve_id": "CVE-2019-0708",
+            "cvss_score": 9.8,
+            "epss_score": 0.689,
+            "attacker_level": "Н1",
+            "technique_name": "Network Service Discovery",
+        },
+        {
+            "cve_id": "CVE-2018-0886",
+            "cvss_score": 7.5,
+            "epss_score": 0.345,
+            "attacker_level": "Н2",
+            "technique_name": "Network Service Discovery",
+        },
+    ],
+    # T1082 - System Information Discovery
+    "T1082": [
+        {
+            "cve_id": "CVE-2020-0688",
+            "cvss_score": 9.8,
+            "epss_score": 0.432,
+            "attacker_level": "Н1",
+            "technique_name": "System Information Discovery",
+        },
+        {
+            "cve_id": "CVE-2020-0796",
+            "cvss_score": 10.0,
+            "epss_score": 0.567,
+            "attacker_level": "Н2",
+            "technique_name": "System Information Discovery",
+        },
+    ],
+    # T1592.004 - Client Config Enumeration
+    "T1592.004": [
+        {
+            "cve_id": "CVE-2020-0688",
+            "cvss_score": 9.8,
+            "epss_score": 0.432,
+            "attacker_level": "Н1",
+            "technique_name": "Client Config Enumeration",
+        },
+    ],
+    # T1566.001 - Spearphishing Attachment
+    "T1566.001": [
+        {
+            "cve_id": "CVE-2023-21716",
+            "cvss_score": 9.8,
+            "epss_score": 0.634,
+            "attacker_level": "Н1",
+            "technique_name": "Spearphishing Attachment",
+        },
+        {
+            "cve_id": "CVE-2022-30190",
+            "cvss_score": 9.0,
+            "epss_score": 0.512,
+            "attacker_level": "Н1",
+            "technique_name": "Spearphishing Attachment",
+        },
+    ],
+    # T1133 - External Remote Services
+    "T1133": [
+        {
+            "cve_id": "CVE-2019-11043",
+            "cvss_score": 9.1,
+            "epss_score": 0.543,
+            "attacker_level": "Н2",
+            "technique_name": "External Remote Services",
+        },
+        {
+            "cve_id": "CVE-2020-5902",
+            "cvss_score": 9.8,
+            "epss_score": 0.678,
+            "attacker_level": "Н2",
+            "technique_name": "External Remote Services",
+        },
+    ],
+    # T1078.004 - Cloud Accounts
+    "T1078.004": [
+        {
+            "cve_id": "CVE-2021-21972",
+            "cvss_score": 9.8,
+            "epss_score": 0.921,
+            "attacker_level": "Н2",
+            "technique_name": "Cloud Accounts",
+        },
+    ],
+    # T1078.002 - Domain Accounts
+    "T1078.002": [
+        {
+            "cve_id": "CVE-2021-21985",
+            "cvss_score": 8.8,
+            "epss_score": 0.812,
+            "attacker_level": "Н2",
+            "technique_name": "Domain Accounts",
+        },
+    ],
+    # T1059.003 - Windows Command Shell
+    "T1059.003": [
+        {
+            "cve_id": "CVE-2022-24985",
+            "cvss_score": 9.0,
+            "epss_score": 0.859,
+            "attacker_level": "Н2",
+            "technique_name": "Windows Command Shell",
+        },
+    ],
+    # T1547 - Boot or Logon Autostart Execution
+    "T1547": [
+        {
+            "cve_id": "CVE-2021-1732",
+            "cvss_score": 8.8,
+            "epss_score": 0.489,
+            "attacker_level": "Н3",
+            "technique_name": "Boot or Logon Autostart Execution",
+        },
+    ],
+    # T1543 - Create or Modify System Process
+    "T1543": [
+        {
+            "cve_id": "CVE-2021-3156",
+            "cvss_score": 9.8,
+            "epss_score": 0.678,
+            "attacker_level": "Н2",
+            "technique_name": "Create or Modify System Process",
+        },
+    ],
+    # T1547.001 - Registry Run Keys
+    "T1547.001": [
+        {
+            "cve_id": "CVE-2021-1732",
+            "cvss_score": 8.8,
+            "epss_score": 0.489,
+            "attacker_level": "Н3",
+            "technique_name": "Registry Run Keys",
+        },
+    ],
+    # T1564 - Hide Artifacts
+    "T1564": [
+        {
+            "cve_id": "CVE-2022-30190",
+            "cvss_score": 9.0,
+            "epss_score": 0.512,
+            "attacker_level": "Н2",
+            "technique_name": "Hide Artifacts",
+        },
+    ],
+    # T1070 - Indicator Removal
+    "T1070": [
+        {
+            "cve_id": "CVE-2023-21716",
+            "cvss_score": 9.8,
+            "epss_score": 0.634,
+            "attacker_level": "Н3",
+            "technique_name": "Indicator Removal",
+        },
+    ],
+    # T1027.001 - Deobfuscate/Decode Files
+    "T1027.001": [
+        {
+            "cve_id": "CVE-2022-30190",
+            "cvss_score": 9.0,
+            "epss_score": 0.512,
+            "attacker_level": "Н2",
+            "technique_name": "Deobfuscate/Decode Files",
+        },
+    ],
+    # T1027.004 - Compile After Delivery
+    "T1027.004": [
+        {
+            "cve_id": "CVE-2023-21716",
+            "cvss_score": 9.8,
+            "epss_score": 0.634,
+            "attacker_level": "Н3",
+            "technique_name": "Compile After Delivery",
+        },
+    ],
+    # T1003.001 - LSASS Memory
+    "T1003.001": [
+        {
+            "cve_id": "CVE-2021-36934",
+            "cvss_score": 8.8,
+            "epss_score": 0.612,
+            "attacker_level": "Н2",
+            "technique_name": "LSASS Memory",
+        },
+    ],
+    # T1555 - Credentials from Password Stores
+    "T1555": [
+        {
+            "cve_id": "CVE-2021-36934",
+            "cvss_score": 8.8,
+            "epss_score": 0.612,
+            "attacker_level": "Н2",
+            "technique_name": "Credentials from Password Stores",
+        },
+    ],
+    # T1003.003 - NTDS.dit
+    "T1003.003": [
+        {
+            "cve_id": "CVE-2021-36934",
+            "cvss_score": 8.8,
+            "epss_score": 0.612,
+            "attacker_level": "Н2",
+            "technique_name": "NTDS.dit",
+        },
+    ],
+    # T1110 - Brute Force
+    "T1110": [
+        {
+            "cve_id": "CVE-2020-1472",
+            "cvss_score": 10.0,
+            "epss_score": 0.723,
+            "attacker_level": "Н1",
+            "technique_name": "Brute Force",
+        },
+        {
+            "cve_id": "CVE-2022-21882",
+            "cvss_score": 8.5,
+            "epss_score": 0.456,
+            "attacker_level": "Н2",
+            "technique_name": "Brute Force",
+        },
+    ],
+    # T1003.006 - DCSync
+    "T1003.006": [
+        {
+            "cve_id": "CVE-2020-1472",
+            "cvss_score": 10.0,
+            "epss_score": 0.723,
+            "attacker_level": "Н1",
+            "technique_name": "DCSync",
+        },
+    ],
+    # T1021 - Remote Services
+    "T1021": [
+        {
+            "cve_id": "CVE-2019-11043",
+            "cvss_score": 9.1,
+            "epss_score": 0.543,
+            "attacker_level": "Н2",
+            "technique_name": "Remote Services",
+        },
+        {
+            "cve_id": "CVE-2020-5902",
+            "cvss_score": 9.8,
+            "epss_score": 0.678,
+            "attacker_level": "Н2",
+            "technique_name": "Remote Services",
+        },
+    ],
+    # T1021.001 - RDP
+    "T1021.001": [
+        {
+            "cve_id": "CVE-2019-11043",
+            "cvss_score": 9.1,
+            "epss_score": 0.543,
+            "attacker_level": "Н2",
+            "technique_name": "RDP",
+        },
+    ],
+    # T1021.002 - SMB/Windows Admin Shares
+    "T1021.002": [
+        {
+            "cve_id": "CVE-2020-0796",
+            "cvss_score": 10.0,
+            "epss_score": 0.567,
+            "attacker_level": "Н2",
+            "technique_name": "SMB/Windows Admin Shares",
+        },
+    ],
+    # T1570 - Lateral Tool Transfer
+    "T1570": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Lateral Tool Transfer",
+        },
+    ],
+    # T1534 - Internal Spearphishing
+    "T1534": [
+        {
+            "cve_id": "CVE-2023-21716",
+            "cvss_score": 9.8,
+            "epss_score": 0.634,
+            "attacker_level": "Н1",
+            "technique_name": "Internal Spearphishing",
+        },
+    ],
+    # T1021.004 - SSH
+    "T1021.004": [
+        {
+            "cve_id": "CVE-2020-1472",
+            "cvss_score": 10.0,
+            "epss_score": 0.723,
+            "attacker_level": "Н1",
+            "technique_name": "SSH",
+        },
+    ],
+    # T1005 - Data from Local System
+    "T1005": [
+        {
+            "cve_id": "CVE-2021-36934",
+            "cvss_score": 8.8,
+            "epss_score": 0.612,
+            "attacker_level": "Н2",
+            "technique_name": "Data from Local System",
+        },
+    ],
+    # T1039 - Data from Network Repository
+    "T1039": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Data from Network Repository",
+        },
+    ],
+    # T1074 - Data Staged
+    "T1074": [
+        {
+            "cve_id": "CVE-2021-26857",
+            "cvss_score": 8.8,
+            "epss_score": 0.756,
+            "attacker_level": "Н2",
+            "technique_name": "Data Staged",
+        },
+    ],
+    # T1005.001 - Email
+    "T1005.001": [
+        {
+            "cve_id": "CVE-2022-30190",
+            "cvss_score": 9.0,
+            "epss_score": 0.512,
+            "attacker_level": "Н2",
+            "technique_name": "Email",
+        },
+    ],
+    # T1005.002 - Files
+    "T1005.002": [
+        {
+            "cve_id": "CVE-2021-36934",
+            "cvss_score": 8.8,
+            "epss_score": 0.612,
+            "attacker_level": "Н2",
+            "technique_name": "Files",
+        },
+    ],
+    # T1041 - Exfiltration Over C2 Channel
+    "T1041": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Exfiltration Over C2 Channel",
+        },
+    ],
+    # T1048 - Exfiltration Over Alternative Protocol
+    "T1048": [
+        {
+            "cve_id": "CVE-2021-26857",
+            "cvss_score": 8.8,
+            "epss_score": 0.756,
+            "attacker_level": "Н2",
+            "technique_name": "Exfiltration Over Alternative Protocol",
+        },
+    ],
+    # T1567 - Exfiltration Over Web Service
+    "T1567": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Exfiltration Over Web Service",
+        },
+    ],
+    # T1041.001 - HTTPS
+    "T1041.001": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "HTTPS",
+        },
+    ],
+    # T1048.001 - DNS
+    "T1048.001": [
+        {
+            "cve_id": "CVE-2020-0796",
+            "cvss_score": 10.0,
+            "epss_score": 0.567,
+            "attacker_level": "Н2",
+            "technique_name": "DNS",
+        },
+    ],
+    # T1048.002 - SMTP
+    "T1048.002": [
+        {
+            "cve_id": "CVE-2022-30190",
+            "cvss_score": 9.0,
+            "epss_score": 0.512,
+            "attacker_level": "Н2",
+            "technique_name": "SMTP",
+        },
+    ],
+    # T1567.002 - Cloud Storage
+    "T1567.002": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Cloud Storage",
+        },
+    ],
+    # T1041.002 - FTP
+    "T1041.002": [
+        {
+            "cve_id": "CVE-2020-5902",
+            "cvss_score": 9.8,
+            "epss_score": 0.678,
+            "attacker_level": "Н2",
+            "technique_name": "FTP",
+        },
+    ],
+    # T1486 - Data Encrypted for Impact
+    "T1486": [
+        {
+            "cve_id": "CVE-2021-44228",
+            "cvss_score": 10.0,
+            "epss_score": 0.976,
+            "attacker_level": "Н2",
+            "technique_name": "Data Encrypted for Impact",
+        },
+        {
+            "cve_id": "CVE-2021-45046",
+            "cvss_score": 9.0,
+            "epss_score": 0.891,
+            "attacker_level": "Н2",
+            "technique_name": "Data Encrypted for Impact",
+        },
+    ],
+    # T1489 - Service Stop
+    "T1489": [
+        {
+            "cve_id": "CVE-2021-44228",
+            "cvss_score": 10.0,
+            "epss_score": 0.976,
+            "attacker_level": "Н2",
+            "technique_name": "Service Stop",
+        },
+    ],
+    # T1565 - Data Manipulation
+    "T1565": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Data Manipulation",
+        },
+    ],
+    # T1485 - Data Destruction
+    "T1485": [
+        {
+            "cve_id": "CVE-2021-44228",
+            "cvss_score": 10.0,
+            "epss_score": 0.976,
+            "attacker_level": "Н2",
+            "technique_name": "Data Destruction",
+        },
+    ],
+    # T1496 - Resource Hijacking
+    "T1496": [
+        {
+            "cve_id": "CVE-2021-44228",
+            "cvss_score": 10.0,
+            "epss_score": 0.976,
+            "attacker_level": "Н2",
+            "technique_name": "Resource Hijacking",
+        },
+    ],
+    # T1498 - Network Denial of Service
+    "T1498": [
+        {
+            "cve_id": "CVE-2020-0796",
+            "cvss_score": 10.0,
+            "epss_score": 0.567,
+            "attacker_level": "Н2",
+            "technique_name": "Network Denial of Service",
+        },
+    ],
+    # T1491 - Defacement
+    "T1491": [
+        {
+            "cve_id": "CVE-2021-44228",
+            "cvss_score": 10.0,
+            "epss_score": 0.976,
+            "attacker_level": "Н2",
+            "technique_name": "Defacement",
+        },
+    ],
+    # T1486.001 - Ransomware
+    "T1486.001": [
+        {
+            "cve_id": "CVE-2021-44228",
+            "cvss_score": 10.0,
+            "epss_score": 0.976,
+            "attacker_level": "Н2",
+            "technique_name": "Ransomware",
+        },
+    ],
+    # T1489.001 - Stop Services
+    "T1489.001": [
+        {
+            "cve_id": "CVE-2021-45046",
+            "cvss_score": 9.0,
+            "epss_score": 0.891,
+            "attacker_level": "Н2",
+            "technique_name": "Stop Services",
+        },
+    ],
+    # T1565.001 - Stored Data Manipulation
+    "T1565.001": [
+        {
+            "cve_id": "CVE-2021-26855",
+            "cvss_score": 9.8,
+            "epss_score": 0.823,
+            "attacker_level": "Н2",
+            "technique_name": "Stored Data Manipulation",
+        },
+    ],
+    # T1565.002 - Transit Data Manipulation
+    "T1565.002": [
+        {
+            "cve_id": "CVE-2021-26857",
+            "cvss_score": 8.8,
+            "epss_score": 0.756,
+            "attacker_level": "Н2",
+            "technique_name": "Transit Data Manipulation",
+        },
+    ],
+    # T1565.003 - Runtime Data Manipulation
+    "T1565.003": [
+        {
+            "cve_id": "CVE-2022-22965",
+            "cvss_score": 9.8,
+            "epss_score": 0.867,
+            "attacker_level": "Н2",
+            "technique_name": "Runtime Data Manipulation",
         },
     ],
 }
