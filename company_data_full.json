@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "company_name": "ООО «Сила земли»",
+    "system_name": "ИС «Торговый Учёт»",
+    "author": "Студенты группы БТ-221",
+    "date": "2025-01-01"
+  },
+  "assets": [
+    {
+      "id": "INTERNET",
+      "name": "Сеть Интернет",
+      "zone": "External",
+      "interfaces": ["WAN"],
+      "data_types": ["Публичный трафик"],
+      "description": "Внешняя сеть Интернет"
+    },
+    {
+      "id": "SRV_DB",
+      "name": "Сервер БД (PostgreSQL)",
+      "zone": "Internal",
+      "interfaces": ["SQL/5432", "SSH/22"],
+      "data_types": ["ПДн", "Финансы", "Запасы"],
+      "description": "Центральный сервер баз данных в ЦО"
+    },
+    {
+      "id": "SRV_1C",
+      "name": "Сервер приложений (1С:УТ)",
+      "zone": "Internal",
+      "interfaces": ["1C/1540", "HTTP/80"],
+      "data_types": ["Коммерческая тайна", "Запасы"],
+      "description": "Сервер приложений ERP-системы"
+    },
+    {
+      "id": "SRV_WEB",
+      "name": "Веб-сервер лояльности",
+      "zone": "DMZ",
+      "interfaces": ["HTTP/443", "HTTP/80"],
+      "data_types": ["ПДн клиентов"],
+      "description": "Веб-сервис программы лояльности"
+    },
+    {
+      "id": "POS_KASSA_A",
+      "name": "Кассовый терминал (Филиал A)",
+      "zone": "Filial",
+      "interfaces": ["USB", "LAN"],
+      "data_types": ["Платёжные данные", "Транзакции"],
+      "description": "POS-терминал в магазине A"
+    },
+    {
+      "id": "POS_KASSA_B",
+      "name": "Кассовый терминал (Филиал B)",
+      "zone": "Filial",
+      "interfaces": ["USB", "LAN"],
+      "data_types": ["Платёжные данные", "Транзакции"],
+      "description": "POS-терминал в магазине B"
+    },
+    {
+      "id": "POS_KASSA_C",
+      "name": "Кассовый терминал (Филиал C)",
+      "zone": "Filial",
+      "interfaces": ["USB", "LAN"],
+      "data_types": ["Платёжные данные", "Транзакции"],
+      "description": "POS-терминал в магазине C"
+    },
+    {
+      "id": "NET_ROUTER_CENTRAL",
+      "name": "Маршрутизатор (ЦО)",
+      "zone": "External",
+      "interfaces": ["WAN", "LAN"],
+      "data_types": ["Трафик"],
+      "description": "Граничный маршрутизатор ЦО"
+    },
+    {
+      "id": "BACKUP_STORAGE",
+      "name": "Хранилище резервных копий",
+      "zone": "Internal",
+      "interfaces": ["LAN", "USB"],
+      "data_types": ["Резервные копии БД"],
+      "description": "Система резервного копирования"
+    }
+  ],
+  "topology": [
+    {"from": "INTERNET", "to": "SRV_WEB", "protocol": "HTTPS"},
+    {"from": "SRV_WEB", "to": "SRV_DB", "protocol": "SQL"},
+    {"from": "POS_KASSA_A", "to": "SRV_1C", "protocol": "1C"},
+    {"from": "POS_KASSA_B", "to": "SRV_1C", "protocol": "1C"},
+    {"from": "POS_KASSA_C", "to": "SRV_1C", "protocol": "1C"},
+    {"from": "SRV_1C", "to": "SRV_DB", "protocol": "SQL"},
+    {"from": "SRV_DB", "to": "BACKUP_STORAGE", "protocol": "LAN"},
+    {"from": "INTERNET", "to": "NET_ROUTER_CENTRAL", "protocol": "WAN"},
+    {"from": "NET_ROUTER_CENTRAL", "to": "SRV_WEB", "protocol": "LAN"}
+  ],
+  "attackers": [
+    {
+      "type": "Преступные группы",
+      "level": "Н3",
+      "category": "External",
+      "goals": ["Получение финансовой выгоды", "Кража ПДн"]
+    },
+    {
+      "type": "Отдельные физические лица (хакеры)",
+      "level": "Н2",
+      "category": "External",
+      "goals": ["Финансовая выгода", "Самореализация"]
+    },
+    {
+      "type": "Конкурирующие организации",
+      "level": "Н2",
+      "category": "External",
+      "goals": ["Получение конкурентных преимуществ"]
+    },
+    {
+      "type": "Авторизованные пользователи",
+      "level": "Н1",
+      "category": "Internal",
+      "goals": ["Непреднамеренные ошибки", "Любопытство"]
+    },
+    {
+      "type": "Системные администраторы",
+      "level": "Н2",
+      "category": "Internal",
+      "goals": ["Любопытство", "Месть", "Финансовая выгода"]
+    },
+    {
+      "type": "Бывшие работники",
+      "level": "Н1",
+      "category": "External",
+      "goals": ["Месть за увольнение"]
+    }
+  ],
+  "threats": [
+    "УБИ.1",
+    "УБИ.2",
+    "УБИ.3",
+    "УБИ.4",
+    "УБИ.5",
+    "УБИ.6",
+    "УБИ.7",
+    "УБИ.8",
+    "УБИ.9",
+    "УБИ.10",
+    "УБИ.11"
+  ],
+  "business_processes": [
+    {
+      "name": "Розничные продажи",
+      "threats": ["УБИ.6"],
+      "consequences": ["Н.13", "Н.24"],
+      "description": "Обработка транзакций через POS-терминалы и ведение учёта в филиалах"
+    },
+    {
+      "name": "Обработка ПДн",
+      "threats": ["УБИ.1", "УБИ.2", "УБИ.11"],
+      "consequences": ["Н.7", "Н.8", "Н.10", "Н.9", "Н.20"],
+      "description": "Обработка персональных данных клиентов программы лояльности и сотрудников"
+    },
+    {
+      "name": "Управление запасами и ценами",
+      "threats": ["УБИ.1", "УБИ.5", "УБИ.9"],
+      "consequences": ["Н.23"],
+      "description": "Контроль наличия товаров, формирование заказов, синхронизация данных между ЦО и Филиалами"
+    },
+    {
+      "name": "Синхронизация данных",
+      "threats": ["УБИ.4", "УБИ.6"],
+      "consequences": ["Н.24", "Н.20"],
+      "description": "Синхронизация данных о запасах, ценах и продажах в реальном времени между ЦО и филиалами"
+    },
+    {
+      "name": "Финансовый учёт и отчётность",
+      "threats": ["УБИ.2", "УБИ.7"],
+      "consequences": ["Н.6", "Н.23", "Н.9"],
+      "description": "Обработка платежей, формирование отчетности, взаимодействие с банками и налоговыми органами"
+    }
+  ]
+}
