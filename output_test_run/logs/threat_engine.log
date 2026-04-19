@@ -1,0 +1,13 @@
+2026-04-19 20:30:17,103 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.1 (10)
+2026-04-19 20:30:17,106 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.2 (10)
+2026-04-19 20:30:17,108 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.3 (10)
+2026-04-19 20:30:17,120 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.4 (10)
+2026-04-19 20:30:17,121 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.5 (10)
+2026-04-19 20:30:17,123 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.6 (10)
+2026-04-19 20:30:17,124 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.7 (10)
+2026-04-19 20:30:17,125 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.8 (10)
+2026-04-19 20:30:17,127 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.9 (10)
+2026-04-19 20:30:17,128 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.10 (10)
+2026-04-19 20:30:17,140 - core.scenario_builder - WARNING - max_scenarios_per_ubi reached for УБИ.11 (10)
+2026-04-19 20:30:17,204 - core.pipeline - INFO - Визуализация: все сценарии (110 шт.)
+2026-04-19 20:30:17,205 - main - INFO - Сохранено сценариев: 110 → /workspace/output_test_run/scenarios.json

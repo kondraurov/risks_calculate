@@ -733,26 +733,56 @@ class ScenarioHTMLGenerator:
         all_responsive = set()
 
         for tech in techniques:
-            tech_id = tech.get("technique_id", "").split(".")[0]
-            measures = self._counter_mitigations_db.get(tech_id, {})
-
-            all_preventive.update(measures.get("preventive", []))
-            all_detective.update(measures.get("detective", []))
-            all_responsive.update(measures.get("responsive", []))
+            tech_id = tech.get("technique_id", "")
+            
+            # Пробуем разные варианты получения MITRE ID
+            mitre_id = None
+            
+            # Вариант 1: Проверяем, является ли это ФСТЭК техникой (T1-T10 с точкой)
+            # ФСТЭК техники имеют формат T{1-10}.{номер}, например T1.11, T2.1, T3.14
+            if "." in tech_id and tech_id.startswith("T"):
+                parts = tech_id.split(".")
+                if len(parts) == 2 and parts[0][1:].isdigit():
+                    tactic_num = int(parts[0][1:])  # Извлекаем число после T
+                    # ФСТЭК тактики: T1-T10 (разведка, доступ, выполнение и т.д.)
+                    # MITRE техники начинаются с T и имеют 4 цифры (T1059, T1190 и т.д.)
+                    if 1 <= tactic_num <= 10:
+                        # Это ФСТЭК техника - конвертируем в MITRE
+                        from config.cve_database import get_mitre_for_fstec_technique
+                        mitre_ids = get_mitre_for_fstec_technique(tech_id)
+                        if mitre_ids:
+                            # Берём первый MITRE ID и получаем базовую технику
+                            mitre_id = mitre_ids[0].split(".")[0]
+            
+            # Вариант 2: Если не ФСТЭК, проверяем, является ли это MITRE техникой
+            if not mitre_id and tech_id.startswith("T") and len(tech_id) >= 4:
+                # MITRE техники имеют формат T#### или T####.### (4 цифры минимум)
+                # Проверяем, что после T идут цифры
+                rest = tech_id[1:].replace(".", "")
+                if rest.isdigit() and len(rest) >= 4:
+                    # Это MITRE техника - берём базовую (без подтехники)
+                    mitre_id = tech_id.split(".")[0]
+            
+            # Получаем меры из базы
+            if mitre_id:
+                measures = self._counter_mitigations_db.get(mitre_id, {})
+                all_preventive.update(measures.get("preventive", []))
+                all_detective.update(measures.get("detective", []))
+                all_responsive.update(measures.get("responsive", []))
 
         preventive_html = self._render_measure_list(
             "Превентивные меры (Предотвращение)",
-            list(all_preventive)[:10],
+            list(all_preventive)[:10] if all_preventive else ["Меры не определены"],
             "preventive",
         )
         detective_html = self._render_measure_list(
             "Реактивные меры (Обнаружение)",
-            list(all_detective)[:10],
+            list(all_detective)[:10] if all_detective else ["Меры не определены"],
             "detective",
         )
         responsive_html = self._render_measure_list(
             "Меры ликвидации последствий (Реагирование)",
-            list(all_responsive)[:10],
+            list(all_responsive)[:10] if all_responsive else ["Меры не определены"],
             "responsive",
         )
 

@@ -417,8 +417,8 @@ class RiskCalculator:
             Список идентификаторов MITRE техник
         """
         try:
-            from config.cve_database import get_mitre_for_fstec_technique
-            return get_mitre_for_fstec_technique(fstec_tech_id)
+            from config.cve_database import FSTEC_TO_MITRE_MAPPING
+            return FSTEC_TO_MITRE_MAPPING.get(fstec_tech_id, [])
         except ImportError:
             return []
 
