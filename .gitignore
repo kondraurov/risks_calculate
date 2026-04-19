@@ -1,29 +1,17 @@
 ```
-# Python
-__pycache__/
+# Python compiled files
 *.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
-.venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.pytest_cache/
-.mypy_cache/
-.hypothesis/
+__pycache__/
 
-# Generated output directories
-output_enhanced/
-output_enhanced2/
-output_final/
+# Coverage reports
+.coverage
+
+# Generated HTML files
+output_final/scenarios/*.html
+
+# Generated zip files
+*.zip
+
+# Test cache
+.pytest_cache/
 ```
