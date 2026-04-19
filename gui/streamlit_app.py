@@ -24,7 +24,7 @@ from json import JSONDecodeError
 from pydantic import ValidationError
 
 from core.data_loader import parse_company_json
-from core.pipeline import run_generate_bundle
+from core.enhanced_pipeline import run_enhanced_generate_bundle
 
 st.set_page_config(
     page_title="Моделирование угроз — простой режим",
@@ -40,13 +40,14 @@ st.markdown(
 
 with st.sidebar:
     st.header("Настройки")
-    do_validate = st.checkbox("Проверка сценариев (валидация)", value=True)
-    do_visualize = st.checkbox("Визуализация: матрица сценария (как в методичке)", value=True)
+    do_validate = st.checkbox("Проверка сценариев (валидация)", value=False)
+    do_visualize = st.checkbox("Визуализация: матрица сценария (как в методичке)", value=False)
+    generate_html_reports = st.checkbox("Генерация HTML-отчётов с рисками и мерами", value=True)
     max_sc = st.number_input(
-        "Макс. сценариев на один УБИ",
-        min_value=1,
-        max_value=500,
-        value=10,
+        "Макс. сценариев на один УБИ (0 = без ограничений)",
+        min_value=0,
+        max_value=10000,
+        value=0,
     )
     max_vis_html = st.number_input(
         "Сколько HTML (матриц/графов) сохранять",
@@ -175,83 +176,110 @@ if st.button("Сформировать результат", type="primary", use_
             st.code(str(e), language="text")
             st.stop()
 
-        with st.spinner("Считаем сценарии, отчёты и HTML-матрицы…"):
-            result = run_generate_bundle(
+        with st.spinner("Считаем сценарии, риски и генерируем HTML-отчёты…"):
+            result = run_enhanced_generate_bundle(
                 company,
                 work_dir,
                 engine_root=_ROOT,
-                validate=do_validate,
-                visualize=do_visualize,
-                max_scenarios_per_ubi=int(max_sc),
-                max_visualized_scenarios=int(max_vis_html),
+                max_scenarios_per_ubi=int(max_sc) if max_sc > 0 else 10000,
+                generate_html=generate_html_reports,
             )
 
         st.success(f"Готово. Сгенерировано сценариев: **{result.scenarios_count}**")
-        if do_visualize and result.matrix_paths:
-            st.caption(
-                f"В архив матриц попало **{len(result.matrix_paths)}** HTML (при лимите 0 в боковой панели — по одному на каждый сценарий)."
-            )
         for msg in result.errors:
             st.warning(msg)
 
-        dl1, dl2, dl3, dl4 = st.columns(4)
-        with dl1:
+        # Кнопки для скачивания
+        if generate_html_reports and result.archive_path:
+            # Главная кнопка - ZIP архив со всеми HTML
             st.download_button(
-                "Скачать scenarios.json",
-                data=result.scenarios_path.read_bytes(),
-                file_name="scenarios.json",
-                mime="application/json",
+                "📦 Скачать архив с HTML-сценариями (ZIP)",
+                data=result.archive_path.read_bytes(),
+                file_name=result.archive_path.name,
+                mime="application/zip",
+                type="primary",
+                use_container_width=True,
             )
-        with dl2:
-            if result.validation_paths:
-                for p in result.validation_paths:
-                    label = f"Скачать {p.name}"
-                    mime = (
-                        "text/plain"
-                        if p.suffix == ".txt"
-                        else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                        if p.suffix == ".xlsx"
-                        else "application/json"
-                    )
+            
+            st.divider()
+            st.subheader("Дополнительные файлы")
+            
+            dl1, dl2 = st.columns(2)
+            with dl1:
+                st.download_button(
+                    "Скачать scenarios.json",
+                    data=result.scenarios_path.read_bytes(),
+                    file_name="scenarios.json",
+                    mime="application/json",
+                )
+            with dl2:
+                if result.index_html_path:
                     st.download_button(
-                        label,
-                        data=p.read_bytes(),
-                        file_name=p.name,
-                        mime=mime,
-                        key=f"v_{p.name}",
+                        "Скачать index.html (список сценариев)",
+                        data=result.index_html_path.read_bytes(),
+                        file_name="index.html",
+                        mime="text/html",
                     )
-            else:
-                st.caption("Валидация выключена или отчёт не создан.")
-        with dl3:
-            if result.matrix_paths:
-                buf_m = BytesIO()
-                with zipfile.ZipFile(buf_m, "w", zipfile.ZIP_DEFLATED) as zf:
-                    for p in result.matrix_paths:
-                        zf.writestr(p.name, p.read_bytes())
-                buf_m.seek(0)
+        else:
+            # Старый формат без HTML
+            dl1, dl2, dl3, dl4 = st.columns(4)
+            with dl1:
                 st.download_button(
-                    "Матрицы сценариев (ZIP)",
-                    data=buf_m.getvalue(),
-                    file_name="matrices.zip",
-                    mime="application/zip",
+                    "Скачать scenarios.json",
+                    data=result.scenarios_path.read_bytes(),
+                    file_name="scenarios.json",
+                    mime="application/json",
                 )
-            else:
-                st.caption("Матрицы не строились.")
-        with dl4:
-            if result.graph_paths:
-                buf = BytesIO()
-                with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-                    for p in result.graph_paths:
-                        zf.writestr(p.name, p.read_bytes())
-                buf.seek(0)
-                st.download_button(
-                    "Графы pyvis (ZIP)",
-                    data=buf.getvalue(),
-                    file_name="graphs.zip",
-                    mime="application/zip",
-                )
-            else:
-                st.caption("Режим «только матрица» — графы не создаются.")
+            with dl2:
+                if result.validation_paths:
+                    for p in result.validation_paths:
+                        label = f"Скачать {p.name}"
+                        mime = (
+                            "text/plain"
+                            if p.suffix == ".txt"
+                            else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                            if p.suffix == ".xlsx"
+                            else "application/json"
+                        )
+                        st.download_button(
+                            label,
+                            data=p.read_bytes(),
+                            file_name=p.name,
+                            mime=mime,
+                            key=f"v_{p.name}",
+                        )
+                else:
+                    st.caption("Валидация выключена или отчёт не создан.")
+            with dl3:
+                if result.matrix_paths:
+                    buf_m = BytesIO()
+                    with zipfile.ZipFile(buf_m, "w", zipfile.ZIP_DEFLATED) as zf:
+                        for p in result.matrix_paths:
+                            zf.writestr(p.name, p.read_bytes())
+                    buf_m.seek(0)
+                    st.download_button(
+                        "Матрицы сценариев (ZIP)",
+                        data=buf_m.getvalue(),
+                        file_name="matrices.zip",
+                        mime="application/zip",
+                    )
+                else:
+                    st.caption("Матрицы не строились.")
+            with dl4:
+                if result.graph_paths:
+                    buf = BytesIO()
+                    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+                        for p in result.graph_paths:
+                            zf.writestr(p.name, p.read_bytes())
+                    buf.seek(0)
+                    st.download_button(
+                        "Графы pyvis (ZIP)",
+                        data=buf.getvalue(),
+                        file_name="graphs.zip",
+                        mime="application/zip",
+                    )
+                else:
+                    st.caption("Режим «только матрица» — графы не создаются.")
 
         st.subheader("Фрагмент результата")
         scenarios_data = json.loads(result.scenarios_path.read_text(encoding="utf-8"))
